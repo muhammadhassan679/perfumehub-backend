@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShopEasy – Online Store</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="index.css"></head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar navbar-expand-md navbar-dark bg-dark sticky-top"><div class="container">
+<a class="navbar-brand fw-bold" href="#">🛍️ ShopEasy</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav">
+<div class="navbar-nav me-auto"><a class="nav-link" href="#products">Products</a><a class="nav-link" href="#reviews">Reviews</a></div>
+<div class="d-flex gap-2 align-items-center">
+<span id="userBox"></span>
+<button class="btn btn-outline-light position-relative" data-bs-toggle="offcanvas" data-bs-target="#cartPanel">🛒 Cart
+<span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span></button>
+</div></div></div></nav>
+
+<!-- ============ HERO ============ -->
+<header class="bg-primary-subtle py-5 text-center"><div class="container py-4">
+<h1 class="display-4 fw-bold">Everything you need, one click away</h1>
+<p class="lead">Fresh gadgets and daily essentials at friendly prices.</p>
+<a href="#products" class="btn btn-primary btn-lg">Shop now</a></div></header>
+
+<!-- ============ PRODUCT LISTING ============ -->
+<section id="products" class="container py-5">
+<h2 class="mb-4">Our Products</h2>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3" id="productList"></div></section>
+
+<!-- ============ REVIEWS ============ -->
+<section id="reviews" class="bg-light py-5"><div class="container">
+<h2 class="mb-4">What customers say</h2>
+<div class="row g-3">
+<div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="text-warning">★★★★★</div><p>Headphones sound great and arrived in two days.</p><small class="text-muted">— Sara A.</small></div></div></div>
+<div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="text-warning">★★★★☆</div><p>Good quality backpack for the price. Zips are sturdy.</p><small class="text-muted">— Hamza A.</small></div></div></div>
+<div class="col-md-4"><div class="card h-100"><div class="card-body"><div class="text-warning">★★★★★</div><p>Easy checkout and friendly support. Will order again.</p><small class="text-muted">— Fatima N.</small></div></div></div>
+</div></div></section>
+
+<footer class="bg-dark text-white text-center p-3">© 2026 ShopEasy · Built with Bootstrap 5</footer>
+
+<!-- ============ CART (offcanvas) = display + edit ============ -->
+<div class="offcanvas offcanvas-end" id="cartPanel"><div class="offcanvas-header"><h5>Your Cart</h5><button class="btn-close" data-bs-dismiss="offcanvas"></button></div>
+<div class="offcanvas-body d-flex flex-column">
+<div id="cartItems" class="flex-grow-1"></div>
+<div class="border-top pt-3"><div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span id="cartTotal">$0.00</span></div>
+<button class="btn btn-success w-100 mt-2" id="checkoutBtn">Checkout</button>
+<button class="btn btn-link text-danger w-100" onclick="clearCart()">Empty cart</button></div></div></div>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal fade" id="loginModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="loginForm">
+<div class="modal-header"><h5>Log in</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body"><div id="loginErr" class="alert alert-danger d-none"></div>
+<input type="email" id="lEmail" class="form-control mb-3" placeholder="Email" required>
+<input type="password" id="lPass" class="form-control" placeholder="Password" required></div>
+<div class="modal-footer"><button class="btn btn-primary w-100">Log in</button></div></form></div></div>
+
+<!-- ============ SIGNUP MODAL ============ -->
+<div class="modal fade" id="signupModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="signupForm">
+<div class="modal-header"><h5>Create account</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body"><div id="signErr" class="alert alert-danger d-none"></div>
+<input id="sName" class="form-control mb-3" placeholder="Full name" required>
+<input type="email" id="sEmail" class="form-control mb-3" placeholder="Email" required>
+<input type="password" id="sPass" class="form-control" placeholder="Password (min 6 characters)" minlength="6" required></div>
+<div class="modal-footer"><button class="btn btn-primary w-100">Sign up</button></div></form></div></div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal fade" id="checkoutModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content" id="checkoutForm">
+<div class="modal-header"><h5>Checkout</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<div class="alert alert-secondary" id="orderSummary"></div>
+<input id="cName" class="form-control mb-3" placeholder="Full name" required>
+<input id="cAddr" class="form-control mb-3" placeholder="Delivery address" required>
+<input id="cPhone" class="form-control mb-3" placeholder="Phone number" pattern="[0-9+ \-]{7,15}" required>
+<select id="cPay" class="form-select" required><option value="">Payment method</option><option>Cash on delivery</option><option>Credit / Debit card</option></select></div>
+<div class="modal-footer"><button class="btn btn-success w-100">Place order</button></div></form></div></div>
+
+<!-- success message -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div id="toast" class="toast text-bg-dark"><div class="toast-body" id="toastMsg"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ---------- data ----------
+const API_URL = "http://localhost:3000/api";
+
+// Sample products are used if the backend is temporarily offline.
+const fallbackProducts = [
+  {id:1,name:"Wireless Headphones",price:49.99,icon:"🎧"},
+  {id:2,name:"Smart Watch",price:79.5,icon:"⌚"},
+  {id:3,name:"Backpack",price:34,icon:"🎒"},
+  {id:4,name:"Sneakers",price:59.9,icon:"👟"},
+  {id:5,name:"Sunglasses",price:19.99,icon:"🕶️"},
+  {id:6,name:"Coffee Mug",price:9.5,icon:"☕"},
+  {id:7,name:"Desk Lamp",price:24,icon:"💡"},
+  {id:8,name:"Bluetooth Speaker",price:39,icon:"🔊"}
+];
+let products = [...fallbackProducts];
+
+// small helpers: read/write localStorage (our "database")
+const get = (k, d) => JSON.parse(localStorage.getItem(k)) || d;
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const money = n => "$" + n.toFixed(2);
+const modal = id => bootstrap.Modal.getOrCreateInstance(document.getElementById(id));
+function say(msg){ toastMsg.textContent = msg; bootstrap.Toast.getOrCreateInstance(toast).show(); }
+
+// ---------- product listing ----------
+function displayProducts(){
+  productList.innerHTML = products.map(p => `
+    <div class="col"><div class="card h-100 shadow-sm">
+      <div class="pimg text-center py-4">${p.icon}</div>
+      <div class="card-body d-flex flex-column">
+        <h6>${p.name}</h6><p class="fw-bold text-primary">${money(p.price)}</p>
+        <button class="btn btn-outline-primary mt-auto" onclick="addToCart(${p.id})">Add to cart</button>
+      </div></div></div>`).join("");
+}
+
+async function loadProducts(){
+  try {
+    const response = await fetch(`${API_URL}/products`);
+    if(!response.ok) throw new Error("Could not load products");
+    products = await response.json();
+  } catch(error) {
+    console.log("Backend is not available. Showing sample products instead.");
+    products = [...fallbackProducts];
+  }
+  displayProducts();
+}
+loadProducts();
+
+// ---------- cart: add / display / edit ----------
+let cart = get("cart", []);   // [{id, qty}]
+
+function addToCart(id){
+  const item = cart.find(c => c.id === id);
+  item ? item.qty++ : cart.push({id, qty:1});
+  save("cart", cart); showCart(); say("Added to cart");
+}
+function changeQty(id, change){
+  const item = cart.find(c => c.id === id);
+  item.qty += change;
+  if(item.qty <= 0) cart = cart.filter(c => c.id !== id);   // 0 left = remove
+  save("cart", cart); showCart();
+}
+function removeItem(id){ cart = cart.filter(c => c.id !== id); save("cart", cart); showCart(); }
+function clearCart(){ cart = []; save("cart", cart); showCart(); }
+const cartTotalValue = () => cart.reduce((s,c) => s + products.find(p => p.id===c.id).price * c.qty, 0);
+
+function showCart(){
+  cartCount.textContent = cart.reduce((s,c) => s + c.qty, 0);
+  cartTotal.textContent = money(cartTotalValue());
+  cartItems.innerHTML = cart.length ? cart.map(c => {
+    const p = products.find(p => p.id === c.id);
+    return `<div class="d-flex align-items-center gap-2 border-bottom py-2">
+      <span class="fs-2">${p.icon}</span>
+      <div class="flex-grow-1"><div>${p.name}</div><small class="text-muted">${money(p.price)} each</small></div>
+      <div class="btn-group btn-group-sm"><button class="btn btn-outline-secondary" onclick="changeQty(${p.id},-1)">−</button>
+        <span class="btn btn-light disabled">${c.qty}</span>
+        <button class="btn btn-outline-secondary" onclick="changeQty(${p.id},1)">+</button></div>
+      <button class="btn btn-sm btn-outline-danger" onclick="removeItem(${p.id})">✕</button></div>`;
+  }).join("") : '<p class="text-muted text-center mt-4">Your cart is empty. Add something from the products!</p>';
+}
+
+// ---------- signup / login ----------
+let user = get("currentUser", null);
+
+function showUser(){
+  userBox.innerHTML = user
+    ? `<span class="text-white me-2">Hi, ${user.name}</span><button class="btn btn-sm btn-light" onclick="logout()">Log out</button>`
+    : `<button class="btn btn-sm btn-light" onclick="modal('loginModal').show()">Log in</button>
+       <button class="btn btn-sm btn-warning" onclick="modal('signupModal').show()">Sign up</button>`;
+}
+function logout(){ user = null; localStorage.removeItem("currentUser"); showUser(); say("Logged out"); }
+
+signupForm.onsubmit = e => {
+  e.preventDefault();
+  const users = get("users", []);
+  if(users.some(u => u.email === sEmail.value.toLowerCase())){
+    signErr.textContent = "This email is already registered."; signErr.classList.remove("d-none"); return;
+  }
+  const newUser = {name:sName.value, email:sEmail.value.toLowerCase(), pass:sPass.value};
+  users.push(newUser); save("users", users);
+  user = newUser; save("currentUser", user);       // log in straight after signup
+  signupForm.reset(); signErr.classList.add("d-none");
+  modal("signupModal").hide(); showUser(); say("Account created. Welcome!");
+};
+
+loginForm.onsubmit = e => {
+  e.preventDefault();
+  const found = get("users", []).find(u => u.email === lEmail.value.toLowerCase() && u.pass === lPass.value);
+  if(!found){ loginErr.textContent = "Wrong email or password."; loginErr.classList.remove("d-none"); return; }
+  user = found; save("currentUser", user);
+  loginForm.reset(); loginErr.classList.add("d-none");
+  modal("loginModal").hide(); showUser(); say("Logged in");
+};
+
+// ---------- checkout ----------
+checkoutBtn.onclick = () => {
+  if(!cart.length) return say("Your cart is empty");
+  if(!user){ bootstrap.Offcanvas.getInstance(cartPanel).hide(); say("Please log in to check out"); return modal("loginModal").show(); }
+  orderSummary.innerHTML = `<b>${cart.reduce((s,c)=>s+c.qty,0)} items</b> · Total: <b>${money(cartTotalValue())}</b>`;
+  cName.value = user.name;
+  bootstrap.Offcanvas.getInstance(cartPanel).hide();
+  modal("checkoutModal").show();
+};
+checkoutForm.onsubmit = async e => {
+  e.preventDefault();
+
+  const orderData = {
+    customerName: cName.value.trim(),
+    address: cAddr.value.trim(),
+    phone: cPhone.value.trim(),
+    paymentMethod: cPay.value,
+    items: cart.map(item => ({ productId: item.id, quantity: item.qty }))
+  };
+
+  try {
+    const response = await fetch(`${API_URL}/orders`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(orderData)
+    });
+    const result = await response.json();
+    if(!response.ok) throw new Error(result.message || "Order could not be placed");
+
+    clearCart();
+    checkoutForm.reset();
+    modal("checkoutModal").hide();
+    say(`Order #${result.id} placed successfully! Thank you for shopping 🎉`);
+  } catch(error) {
+    say(error.message || "Could not connect to the backend. Please try again.");
+  }
+};
+
+showUser(); showCart();
+</script></body></html>

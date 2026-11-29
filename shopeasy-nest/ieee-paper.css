@@ -1,0 +1,28 @@
+/* Styles for ieee-paper.html (on top of Bootstrap) */
+body{
+  font-family:Lora,Georgia,serif;
+  background:#e9ecef}
+.banner{
+  background:#00629b;
+  color:#fff}
+@media(min-width:768px){
+  .cols{
+  column-count:2;
+  column-gap:32px;
+  column-rule:1px solid #ccc;
+  text-align:justify}
+}
+h2.sec{
+  color:#00629b;
+  font-size:15px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  border-bottom:2px solid #00629b;
+  padding-bottom:3px;
+  margin-top:18px}
+h3.sub{
+  font-size:14px;
+  font-style:italic;
+  color:#444;
+  margin-top:12px}
+

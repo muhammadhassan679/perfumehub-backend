@@ -1,0 +1,22 @@
+/* Styles for facebook.html (on top of Bootstrap) */
+body{
+  font-family:Poppins,sans-serif;
+  background:#18191a}
+.panel{
+  background:#242526;
+  border-radius:18px;
+  border:0}
+.av{
+  width:42px;
+  height:42px;
+  background:linear-gradient(135deg,#667eea,#f093fb);
+  flex:none}
+.story{
+  height:170px;
+  border-radius:16px}
+.menu a{
+  border-radius:12px;
+  color:#e4e6eb}
+.menu a:hover{
+  background:#3a3b3c}
+

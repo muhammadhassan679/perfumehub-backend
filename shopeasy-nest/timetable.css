@@ -1,0 +1,27 @@
+/* Styles for timetable.html (on top of Bootstrap) */
+body{
+  font-family:Poppins,sans-serif;
+  background:radial-gradient(circle at top,#1e1b4b,#0b0b1a 60%);
+  min-height:100vh}
+.day{
+  background:#ffffff0d;
+  border:1px solid #ffffff1a;
+  border-radius:20px}
+.slot{
+  border-left:5px solid;
+  border-radius:10px;
+  background:#ffffff0f}
+.ai{
+  border-color:#ff6b81}
+.os{
+  border-color:#2ed573}
+.algo{
+  border-color:#ffc048}
+.web{
+  border-color:#48dbfb}
+.lab{
+  border-color:#a78bfa}
+.time{
+  font-size:12px;
+  opacity:.6}
+

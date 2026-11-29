@@ -1,0 +1,47 @@
+/* Styles for custom-ui.html (on top of Bootstrap) */
+body{
+  font-family:Poppins,sans-serif}
+.art{
+  background:linear-gradient(135deg,#f97316,#ec4899 55%,#8b5cf6);
+  color:#fff;
+  position:relative;
+  overflow:hidden}
+.art::before,.art::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:#ffffff26}
+.art::before{
+  width:320px;
+  height:320px;
+  top:-80px;
+  right:-100px}
+.art::after{
+  width:220px;
+  height:220px;
+  bottom:-60px;
+  left:-60px}
+.nav-underline .nav-link{
+  color:#6b7280;
+  font-weight:600}
+.nav-underline .nav-link.active{
+  color:#ec4899;
+  border-color:#ec4899}
+.form-control{
+  border:0;
+  border-bottom:2px solid #e5e7eb;
+  border-radius:0;
+  padding-left:0;
+  box-shadow:none!important}
+.form-control:focus{
+  border-color:#ec4899}
+.go{
+  background:#111827;
+  color:#fff;
+  border-radius:50px;
+  padding:12px;
+  font-weight:600}
+.go:hover{
+  background:#ec4899;
+  color:#fff}
+

@@ -1,0 +1,44 @@
+/* Styles for portfolio.html (on top of Bootstrap) */
+html{
+  scroll-behavior:smooth}
+body{
+  font-family:Poppins,sans-serif;
+  background:#f8f9fc}
+.side{
+  background:linear-gradient(180deg,#0f172a,#312e81);
+  color:#fff}
+@media(min-width:992px){
+  .side{
+  position:fixed;
+  top:0;
+  bottom:0;
+  left:0;
+  width:280px}
+.content{
+  margin-left:280px}
+}
+.side a{
+  color:#cbd5e1;
+  text-decoration:none;
+  display:block;
+  padding:8px 14px;
+  border-radius:10px}
+.side a:hover{
+  background:#ffffff1a;
+  color:#fff}
+h2{
+  font-weight:700;
+  color:#312e81}
+.tl{
+  border-left:3px solid #6366f1;
+  padding-left:18px}
+.proj{
+  border:0;
+  border-top:5px solid #6366f1;
+  border-radius:14px;
+  transition:.2s}
+.proj:hover{
+  transform:translateY(-5px)}
+section{
+  scroll-margin-top:10px}
+
