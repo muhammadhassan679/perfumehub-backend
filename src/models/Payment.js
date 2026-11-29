@@ -19,7 +19,6 @@ const paymentSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-// Enforce at most one SUCCEEDED payment per order
 paymentSchema.index(
   { orderId: 1, status: 1 },
   { unique: true, partialFilterExpression: { status: 'SUCCEEDED' } }

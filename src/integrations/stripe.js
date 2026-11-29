@@ -20,7 +20,6 @@ async function createPaymentIntent({ amountMinor, currency = 'usd', metadata = {
     };
   }
 
-  // Deterministic dev/test fallback when STRIPE_SECRET_KEY is not configured
   const mockId = `pi_mock_${crypto.randomBytes(10).toString('hex')}`;
   return {
     id: mockId,
@@ -45,7 +44,6 @@ function verifyWebhookEvent(rawBody, signatureHeader) {
     }
   }
 
-  // In test/dev mode without webhook secret, parse JSON event payload
   try {
     return typeof rawBody === 'string' || Buffer.isBuffer(rawBody)
       ? JSON.parse(rawBody.toString('utf8'))

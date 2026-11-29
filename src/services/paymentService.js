@@ -52,7 +52,6 @@ async function markPaymentSucceeded(paymentIntentId, eventId = null) {
     throw new AppError('Payment record not found', 404, 'PAYMENT_NOT_FOUND');
   }
 
-  // Idempotency check: duplicate webhook/confirmation event is harmless (NFR05)
   if (eventId && payment.processedEventIds.includes(eventId)) {
     const order = await Order.findById(payment.orderId);
     return { alreadyProcessed: true, payment, order };
@@ -75,7 +74,6 @@ async function markPaymentSucceeded(paymentIntentId, eventId = null) {
 
   const order = await Order.findById(payment.orderId);
   if (order && order.status === 'PENDING') {
-    // Commit reserved stock into deducted stockQty
     for (const item of order.items) {
       await Product.updateOne(
         { _id: item.productId },
@@ -96,7 +94,6 @@ async function markPaymentSucceeded(paymentIntentId, eventId = null) {
     });
     await order.save();
 
-    // Clear user's cart after confirmed payment
     await Cart.findOneAndUpdate({ userId: order.userId }, { items: [] });
   }
 

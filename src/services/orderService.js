@@ -85,7 +85,6 @@ async function reserveStockForItems(items) {
       reserved.push(item);
     }
   } catch (err) {
-    // Rollback any already-reserved items
     for (const r of reserved) {
       await Product.updateOne(
         { _id: r.productId, reservedQty: { $gte: r.quantity } },
@@ -108,7 +107,6 @@ async function releaseOrderStockOnce(order) {
 
   for (const item of order.items) {
     if (order.status === 'PENDING' || order.status === 'EXPIRED' || order.status === 'CANCELLED') {
-      // If order was never paid, decrement reservedQty; if it was paid, return stockQty
       const wasPaid = order.statusHistory.some((e) => e.status === 'PAID');
       if (wasPaid) {
         await Product.updateOne({ _id: item.productId }, { $inc: { stockQty: item.quantity } });
@@ -125,10 +123,8 @@ async function releaseOrderStockOnce(order) {
 async function placeOrder(userId, { addressId, couponCode }) {
   const summary = await computeCheckoutSummary(userId, { addressId, couponCode });
 
-  // Reserve stock atomically
   await reserveStockForItems(summary.items);
 
-  // Atomically claim coupon usage if applied
   let claimedCoupon = null;
   if (summary.coupon) {
     claimedCoupon = await Coupon.findOneAndUpdate(
@@ -142,7 +138,6 @@ async function placeOrder(userId, { addressId, couponCode }) {
       { new: true }
     );
     if (!claimedCoupon) {
-      // Release reserved stock if coupon ran out concurrently
       for (const item of summary.items) {
         await Product.updateOne(
           { _id: item.productId, reservedQty: { $gte: item.quantity } },

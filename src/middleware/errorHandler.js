@@ -37,7 +37,6 @@ function errorHandler(err, req, res, _next) {
       .join('; ');
   }
 
-  // Log safely without leaking secrets, tokens, or payment details (NFR09)
   if (statusCode >= 500) {
     console.error(
       JSON.stringify({

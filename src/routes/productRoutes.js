@@ -33,7 +33,6 @@ router.patch(
 );
 router.delete('/:id', protect, authorize('admin'), productController.deleteProduct);
 
-// Product Images CRUD (FR13)
 router.post(
   '/:id/images',
   protect,
@@ -55,7 +54,6 @@ router.delete(
   productController.deleteProductImage
 );
 
-// Product Reviews nested routes (FR12)
 router.get('/:productId/reviews', reviewController.listProductReviews);
 router.post(
   '/:productId/reviews',
