@@ -120,7 +120,7 @@ async function releaseOrderStockOnce(order) {
   }
 }
 
-async function placeOrder(userId, { addressId, couponCode }) {
+async function placeOrder(userId, { addressId, couponCode, paymentMethod = 'STRIPE' }) {
   const summary = await computeCheckoutSummary(userId, { addressId, couponCode });
 
   await reserveStockForItems(summary.items);
@@ -149,6 +149,16 @@ async function placeOrder(userId, { addressId, couponCode }) {
   }
 
   const reservationExpiresAt = new Date(Date.now() + env.orderReservationMinutes * 60 * 1000);
+  const isCod = paymentMethod === 'COD';
+
+  if (isCod) {
+    for (const item of summary.items) {
+      await Product.updateOne(
+        { _id: item.productId },
+        { $inc: { stockQty: -item.quantity, reservedQty: -item.quantity } }
+      );
+    }
+  }
 
   const order = await Order.create({
     userId,
@@ -170,10 +180,22 @@ async function placeOrder(userId, { addressId, couponCode }) {
     discount: summary.discount,
     shippingFee: summary.shippingFee,
     total: summary.total,
-    status: 'PENDING',
-    statusHistory: [{ status: 'PENDING', actorId: userId, note: 'Order created' }],
+    paymentMethod,
+    paymentStatus: isCod ? 'COD_PENDING' : 'PENDING',
+    status: isCod ? 'PROCESSING' : 'PENDING',
+    statusHistory: [
+      {
+        status: isCod ? 'PROCESSING' : 'PENDING',
+        actorId: userId,
+        note: isCod ? 'Order placed with Cash on Delivery (COD)' : 'Order created',
+      },
+    ],
     reservationExpiresAt,
   });
+
+  if (isCod) {
+    await Cart.findOneAndUpdate({ userId }, { items: [] });
+  }
 
   return order;
 }

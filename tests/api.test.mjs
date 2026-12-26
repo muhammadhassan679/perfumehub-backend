@@ -277,5 +277,39 @@ describe('PerfumeHub Backend Integration Tests', () => {
     expect(stats.status).toBe(200);
     expect(stats.body.data.paidRevenue).toBe(108);
     expect(stats.body.data.paidOrders).toBe(1);
+    expect(Array.isArray(stats.body.data.topSellingPerfumes)).toBe(true);
+  });
+
+  it('AI Intent, Personalized Recommendations, Related Scents & COD Checkout', async () => {
+    const aiRes = await request(app)
+      .post('/api/ai/intent')
+      .send({ message: 'looking for floral perfume for women under $150' });
+    expect(aiRes.status).toBe(200);
+    expect(aiRes.body.data.intent).toBe('find_fragrance');
+    expect(aiRes.body.data.recommendations.length).toBeGreaterThan(0);
+
+    const recRes = await request(app)
+      .get('/api/ai/recommendations')
+      .set('Authorization', `Bearer ${customerToken}`);
+    expect(recRes.status).toBe(200);
+    expect(Array.isArray(recRes.body.data)).toBe(true);
+
+    const relRes = await request(app).get(`/api/ai/related/${productId}`);
+    expect(relRes.status).toBe(200);
+    expect(Array.isArray(relRes.body.data)).toBe(true);
+
+    await request(app)
+      .post('/api/cart/items')
+      .set('Authorization', `Bearer ${customerToken}`)
+      .send({ productId, sizeMl: 100, quantity: 1 });
+
+    const codOrder = await request(app)
+      .post('/api/orders')
+      .set('Authorization', `Bearer ${customerToken}`)
+      .send({ addressId, paymentMethod: 'COD' });
+    expect(codOrder.status).toBe(201);
+    expect(codOrder.body.data.paymentMethod).toBe('COD');
+    expect(codOrder.body.data.paymentStatus).toBe('COD_PENDING');
+    expect(codOrder.body.data.status).toBe('PROCESSING');
   });
 });

@@ -3,6 +3,7 @@ const env = require('./config/env');
 const { connectDB, disconnectDB } = require('./config/db');
 const { Order } = require('./models/Order');
 const { releaseOrderStockOnce } = require('./services/orderService');
+const { seedData } = require('./utils/seed');
 
 async function expireStaleOrders() {
   const staleOrders = await Order.find({
@@ -24,6 +25,7 @@ async function expireStaleOrders() {
 async function start() {
   await connectDB();
   console.log('Connected to MongoDB');
+  await seedData();
 
   const expiryInterval = setInterval(() => {
     expireStaleOrders().catch((err) => console.error('Expiry worker error:', err.message));

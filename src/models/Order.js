@@ -70,6 +70,12 @@ const orderSchema = new mongoose.Schema(
     shippingFee: { type: Number, required: true, min: 0, default: 0 },
     total: { type: Number, required: true, min: 0 },
     currency: { type: String, default: 'usd' },
+    paymentMethod: { type: String, enum: ['STRIPE', 'COD'], default: 'STRIPE' },
+    paymentStatus: {
+      type: String,
+      enum: ['PENDING', 'PAID', 'COD_PENDING', 'FAILED', 'REFUNDED'],
+      default: 'PENDING',
+    },
     status: { type: String, enum: ORDER_STATUSES, default: 'PENDING', index: true },
     statusHistory: { type: [statusEventSchema], default: [] },
     stockReleased: { type: Boolean, default: false },

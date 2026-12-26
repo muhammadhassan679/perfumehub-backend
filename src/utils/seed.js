@@ -5,8 +5,9 @@ const Category = require('../models/Category');
 const Product = require('../models/Product');
 const Coupon = require('../models/Coupon');
 
-async function seed() {
-  await connectDB();
+async function seedData() {
+  const existingProducts = await Product.countDocuments();
+  if (existingProducts > 0) return;
 
   const [adminHash, customerHash] = await Promise.all([
     bcrypt.hash('Admin@123', 10),
@@ -74,7 +75,7 @@ async function seed() {
       stockQty: 30,
       isFeatured: true,
       isPopular: true,
-      images: [{ url: 'https://placehold.co/600x600?text=Chanel+No.+5', isPrimary: true }],
+      images: [{ url: 'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80', isPrimary: true }],
     },
     {
       categoryId: catMap.Men,
@@ -96,7 +97,7 @@ async function seed() {
       stockQty: 45,
       isFeatured: true,
       isPopular: true,
-      images: [{ url: 'https://placehold.co/600x600?text=Dior+Sauvage', isPrimary: true }],
+      images: [{ url: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80', isPrimary: true }],
     },
     {
       categoryId: catMap.Women,
@@ -118,7 +119,7 @@ async function seed() {
       stockQty: 25,
       isFeatured: true,
       isPopular: false,
-      images: [{ url: 'https://placehold.co/600x600?text=YSL+Libre', isPrimary: true }],
+      images: [{ url: 'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=600&q=80', isPrimary: true }],
     },
     {
       categoryId: catMap.Men,
@@ -137,7 +138,7 @@ async function seed() {
       stockQty: 8,
       isFeatured: false,
       isPopular: true,
-      images: [{ url: 'https://placehold.co/600x600?text=Versace+Eros', isPrimary: true }],
+      images: [{ url: 'https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80', isPrimary: true }],
     },
   ];
 
@@ -163,10 +164,16 @@ async function seed() {
   );
 
   console.log('Seed completed successfully.');
-  await disconnectDB();
 }
 
-seed().catch((err) => {
-  console.error('Seed failed:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  connectDB()
+    .then(() => seedData())
+    .then(() => disconnectDB())
+    .catch((err) => {
+      console.error('Seed failed:', err);
+      process.exit(1);
+    });
+}
+
+module.exports = { seedData };

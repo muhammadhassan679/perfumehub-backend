@@ -123,6 +123,7 @@ const checkoutSummarySchema = z.object({
 const placeOrderSchema = z.object({
   addressId: z.string().min(1),
   couponCode: z.string().trim().optional(),
+  paymentMethod: z.enum(['STRIPE', 'COD']).optional().default('STRIPE'),
 });
 
 const orderStatusUpdateSchema = z.object({
