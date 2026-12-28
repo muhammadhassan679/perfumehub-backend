@@ -1,0 +1,31 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: perfumehub-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: perfumehub-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGODB_URI: mongodb://mongo:27017/perfumehub
+      USE_IN_MEMORY_DB: "false"
+      JWT_SECRET: change_this_to_a_strong_secret_in_production
+      JWT_EXPIRES_IN: 7d
+      CLIENT_URL: http://localhost:5000
+    depends_on:
+      - mongo
+
+volumes:
+  mongo_data:

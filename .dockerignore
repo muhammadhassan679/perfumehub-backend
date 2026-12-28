@@ -1,0 +1,12 @@
+node_modules
+client/node_modules
+client/dist
+.git
+.env
+coverage
+uploads
+shopeasy-nest
+*.zip
+*.tar.gz
+*.log
+.DS_Store
